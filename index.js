@@ -90,9 +90,9 @@ export function apply(ctx, config) {
       })
       lan.server.listen({host, port, exclusive:true}, () => { lastError = undefined })
     }
-    refresh()
-    const unsubscribe = config.subscribe(refresh)
+    const unsubscribe = ctx.on('app-boot/config-reload', refresh)
     const timer = setInterval(refresh, 15000).unref()
-    return () => { clearInterval(timer); unsubscribe(); active?.stop(); active = undefined }
+    const initial = setTimeout(refresh, 0).unref()
+    return () => { clearTimeout(initial); clearInterval(timer); unsubscribe(); active?.stop(); active = undefined }
   })
 }
