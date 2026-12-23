@@ -1,0 +1,15 @@
+{
+  "name":"@local/dsh-lan-access", "private":true, "version":"1.1.0", "type":"module",
+  "description":"Home LAN access for DSH Desktop with native authentication, configurable port and copyable login URL",
+  "exports":{".":"./index.js","./client":"./client.js","./locale/*.json":"./locale/*.json","./icon":"./icon.svg"},
+  "files":["index.js","client.js","cordis.patch.yml","locale/*.json","icon.svg","README.md","CHANGELOG.md","LICENSE"],
+  "scripts":{"test":"node --test test.js","check":"node --check index.js && node --check client.js"},
+  "dependencies":{"@deepseek-ai/schemastery":"^3.20.1"},
+  "engines":{"node":">=22","dsh":"0.3.0-rc.4"},
+  "license":"MIT",
+  "author":"zztdandan",
+  "repository":{"type":"git","url":"git+https://github.com/zztdandan/dsh-lan-access.git"},
+  "homepage":"https://github.com/zztdandan/dsh-lan-access#readme",
+  "bugs":{"url":"https://github.com/zztdandan/dsh-lan-access/issues"},
+  "dsh":{"bundle":{"patch":"./cordis.patch.yml"},"client":{"platform":"web","immediately":true}}
+}
